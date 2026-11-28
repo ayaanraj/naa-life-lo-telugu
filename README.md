@@ -29,7 +29,7 @@ Set the form's questions and confirmation message in Telugu. Check responder acc
 ## Files
 
 - `index.html`: Telugu content, semantic page sections, placeholder illustrations.
-- `styles.css`: cream / earthy red design, mobile layouts, focus styles, reduced-motion support.
-- `config.js`: Google Form URL.
-- `main.js`: mobile navigation, year, form activation.
+- `assets/styles.css`: cream / earthy red design, mobile layouts, focus styles, reduced-motion support.
+- `assets/config.js`: Google Form URL.
+- `assets/main.js`: mobile navigation, year, form activation.
 - `.github/workflows/pages.yml`: optional automatic Pages deployment.
