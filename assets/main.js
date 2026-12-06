@@ -21,18 +21,21 @@
     }
   });
   document.querySelector('#year').textContent = new Date().getFullYear();
-  const configuredUrl = window.SITE_CONFIG?.googleFormEmbedUrl;
-  if (!configuredUrl) return;
-  try {
-    const url = new URL(configuredUrl);
-    if (url.protocol !== 'https:' || url.hostname !== 'docs.google.com' || !/^\/forms\/(?:d|u)\//.test(url.pathname)) return;
-    url.searchParams.set('embedded', 'true');
-    document.querySelector('#contact-frame').src = url.href;
-    url.searchParams.delete('embedded');
-    document.querySelector('#form-direct').href = url.href;
-    document.querySelector('#form-placeholder').hidden = true;
-    document.querySelector('#live-form').hidden = false;
-  } catch {
-    // Preserve the honest placeholder if a form URL is missing or invalid.
+
+  const contactForm = document.querySelector('.contact-form');
+  const formLink = contactForm.querySelector('.contact-form-link');
+  function loadContactForm() {
+    if (!contactForm.open) return;
+
+    const source = new URL(formLink.href);
+    source.searchParams.set('embedded', 'true');
+    const frame = document.createElement('iframe');
+    frame.className = 'contact-form-frame';
+    frame.title = 'కథలు, సహకారాల కోసం సంప్రదింపు ఫారం';
+    frame.src = source.href;
+    formLink.before(frame);
+    contactForm.removeEventListener('toggle', loadContactForm);
   }
+  contactForm.addEventListener('toggle', loadContactForm);
+  loadContactForm();
 })();
